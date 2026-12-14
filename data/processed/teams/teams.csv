@@ -1,0 +1,162 @@
+team_id,team_name,country,primary_competition,source
+4cfd6cc3f39856c9,Ajaccio,France,Ligue 1,football-data.co.uk
+022809712436e322,Alaves,Spain,La Liga,football-data.co.uk
+80304ebaad22efc8,Almeria,Spain,La Liga,football-data.co.uk
+05a82d07266efd43,Angers,France,Ligue 1,football-data.co.uk
+8f9186767972aa5e,Arsenal,England,Premier League,football-data.co.uk
+70337fcad5a6b57f,Aston Villa,England,Premier League,football-data.co.uk
+3edab23f646ca4df,Atalanta,Italy,Serie A,football-data.co.uk
+8275f91979e6d453,Ath Bilbao,Spain,La Liga,football-data.co.uk
+39e28d68e4947400,Ath Madrid,Spain,La Liga,football-data.co.uk
+0a1848950dbd7f6d,Augsburg,Germany,Bundesliga,football-data.co.uk
+45548c9273081ef4,Auxerre,France,Ligue 1,football-data.co.uk
+a2429f29c5d6a962,Barcelona,Spain,La Liga,football-data.co.uk
+f3d3c715c452c1f1,Bayern Munich,Germany,Bundesliga,football-data.co.uk
+9ae093c6a01f4bcb,Betis,Spain,La Liga,football-data.co.uk
+ed6fa9e6a69cd2b6,Bielefeld,Germany,Bundesliga,football-data.co.uk
+20fc0a86adae5a44,Birmingham,England,Championship,football-data.co.uk
+245ce4d9ca3c8d9c,Blackburn,England,Championship,football-data.co.uk
+d647c2524158f40e,Bochum,Germany,Bundesliga,football-data.co.uk
+a38ff9697b032e02,Bologna,Italy,Serie A,football-data.co.uk
+fac0a13ff97b6677,Bordeaux,France,Ligue 1,football-data.co.uk
+d367eb53ee334c9e,Bournemouth,England,Premier League,football-data.co.uk
+2acc958ac161a1cd,Brentford,England,Premier League,football-data.co.uk
+9f86f332cb676ad5,Brest,France,Ligue 1,football-data.co.uk
+fce2691a908c1245,Brighton,England,Premier League,football-data.co.uk
+bd48f4737b585d26,Bristol City,England,Championship,football-data.co.uk
+698ffa1ad8896558,Burnley,England,Premier League,football-data.co.uk
+79a5160d8fc56d13,Cadiz,Spain,La Liga,football-data.co.uk
+db7d7817afe92570,Cagliari,Italy,Serie A,football-data.co.uk
+895dc5d8abce909b,Cardiff,England,Premier League,football-data.co.uk
+3fa7410105988a71,Celta,Spain,La Liga,football-data.co.uk
+298e9179f537b167,Charlton,England,Championship,football-data.co.uk
+2de886d7db5abe6a,Chelsea,England,Premier League,football-data.co.uk
+f14a79b60daae2d6,Clermont,France,Ligue 1,football-data.co.uk
+977e52f2cba1dde3,Como,Italy,Serie A,football-data.co.uk
+b14ef466f946e87c,Coventry,England,Championship,football-data.co.uk
+e467c9922ee95d53,Cremonese,Italy,Serie A,football-data.co.uk
+295461ac8dd1ef2b,Crystal Palace,England,Premier League,football-data.co.uk
+20020900864f7cc7,Darmstadt,Germany,Bundesliga,football-data.co.uk
+35144c610996142a,Derby,England,Championship,football-data.co.uk
+ff48796cd5f8c728,Dortmund,Germany,Bundesliga,football-data.co.uk
+2c83863949508e21,Ein Frankfurt,Germany,Bundesliga,football-data.co.uk
+a0dcb80b03985aae,Elche,Spain,La Liga,football-data.co.uk
+1aff48565500e3ac,Empoli,Italy,Serie A,football-data.co.uk
+5334b0d906ebb499,Espanol,Spain,La Liga,football-data.co.uk
+990ad0ebd8788f41,Everton,England,Premier League,football-data.co.uk
+0ed76a455310c83a,FC Koln,Germany,Bundesliga,football-data.co.uk
+d387d594c1604b50,Fiorentina,Italy,Serie A,football-data.co.uk
+078dcd9f309bae5b,Freiburg,Germany,Bundesliga,football-data.co.uk
+45f682af606e5e89,Frosinone,Italy,Serie A,football-data.co.uk
+c0e472b687e1f4f1,Fulham,England,Premier League,football-data.co.uk
+b270f576d0093b53,Genoa,Italy,Serie A,football-data.co.uk
+30bdc1d6efd2d2b9,Getafe,Spain,La Liga,football-data.co.uk
+3791ed68e8410336,Girona,Spain,La Liga,football-data.co.uk
+e2fd21b77adbf197,Granada,Spain,La Liga,football-data.co.uk
+305f3c54918fcc8f,Greuther Furth,Germany,Bundesliga,football-data.co.uk
+1507a9abe0f3a2d3,Hamburg,Germany,Bundesliga,football-data.co.uk
+4e763311ea0b8462,Heidenheim,Germany,Bundesliga,football-data.co.uk
+88ae19411247a298,Hertha,Germany,Bundesliga,football-data.co.uk
+25d3e7366db1dde9,Hoffenheim,Germany,Bundesliga,football-data.co.uk
+c89017b6a6b376d1,Holstein Kiel,Germany,Bundesliga,football-data.co.uk
+b24fcfc115147a43,Huddersfield,England,Premier League,football-data.co.uk
+5e5f90ee8370860b,Hull,England,Championship,football-data.co.uk
+5e5f90ee8370860b,Hull,England,Premier League,football-data.co.uk
+1e9b4769a363d1f5,Inter,Italy,Serie A,football-data.co.uk
+323b757753e47e79,Ipswich,England,Championship,football-data.co.uk
+323b757753e47e79,Ipswich,England,Premier League,football-data.co.uk
+357db510dfc8855f,Juventus,Italy,Serie A,football-data.co.uk
+14c6e23437c77586,Las Palmas,Spain,La Liga,football-data.co.uk
+57a7db83eb2260cb,Lazio,Italy,Serie A,football-data.co.uk
+3e727e84aadf7ec2,Le Havre,France,Ligue 1,football-data.co.uk
+182e4cac81fb123c,Lecce,Italy,Serie A,football-data.co.uk
+58e7276cc5a9cefe,Leeds,England,Premier League,football-data.co.uk
+d0775625250f6e1e,Leganes,Spain,La Liga,football-data.co.uk
+bf569a17ea216068,Leicester,England,Championship,football-data.co.uk
+bf569a17ea216068,Leicester,England,Premier League,football-data.co.uk
+3fc3f9772c7e112a,Lens,France,Ligue 1,football-data.co.uk
+7360ef54778f9c7c,Levante,Spain,La Liga,football-data.co.uk
+901259fd34cf2ae3,Leverkusen,Germany,Bundesliga,football-data.co.uk
+60f12029045ca3a7,Lille,France,Ligue 1,football-data.co.uk
+049e4c05d3887244,Liverpool,England,Premier League,football-data.co.uk
+768efdb809a541bd,Lorient,France,Ligue 1,football-data.co.uk
+5d50e85799e7ec8a,Luton,England,Premier League,football-data.co.uk
+6ee456b93ab153eb,Lyon,France,Ligue 1,football-data.co.uk
+a1a844362fb94736,M'gladbach,Germany,Bundesliga,football-data.co.uk
+8176806ba1d762a1,Mainz,Germany,Bundesliga,football-data.co.uk
+dfa4a96be3f5038b,Mallorca,Spain,La Liga,football-data.co.uk
+59520de37613a36c,Man City,England,Premier League,football-data.co.uk
+29b2b6c6c8cdd8eb,Man United,England,Premier League,football-data.co.uk
+6a4d4158dafcf823,Marseille,France,Ligue 1,football-data.co.uk
+25a17827af1a742a,Metz,France,Ligue 1,football-data.co.uk
+2908cf7c15b77e98,Middlesbrough,England,Championship,football-data.co.uk
+2908cf7c15b77e98,Middlesbrough,England,Premier League,football-data.co.uk
+8173d4541f3dc793,Milan,Italy,Serie A,football-data.co.uk
+8c9ce85423873956,Millwall,England,Championship,football-data.co.uk
+014bb4753523fa5b,Monaco,France,Ligue 1,football-data.co.uk
+3bfb53817eeffd66,Montpellier,France,Ligue 1,football-data.co.uk
+2576d2b3d00b71a1,Monza,Italy,Serie A,football-data.co.uk
+5e0f33a685a38e29,Nantes,France,Ligue 1,football-data.co.uk
+8da2b7c2b88b2152,Napoli,Italy,Serie A,football-data.co.uk
+41691502d7ee93c7,Newcastle,England,Premier League,football-data.co.uk
+5c07e25cd0a871cf,Nice,France,Ligue 1,football-data.co.uk
+c76a4369e6b151f3,Norwich,England,Championship,football-data.co.uk
+c76a4369e6b151f3,Norwich,England,Premier League,football-data.co.uk
+38c6ef2e0466d9e6,Nott'm Forest,England,Premier League,football-data.co.uk
+8c4963d884918953,Osasuna,Spain,La Liga,football-data.co.uk
+033af9234a2a3416,Oviedo,Spain,La Liga,football-data.co.uk
+67fc6f02c99c5f1c,Oxford,England,Championship,football-data.co.uk
+837de8ac43a8606b,Paris FC,France,Ligue 1,football-data.co.uk
+b59d7bb7f02a0513,Paris SG,France,Ligue 1,football-data.co.uk
+eda07e4fcf02058f,Parma,Italy,Serie A,football-data.co.uk
+7a295ef42130c964,Pisa,Italy,Serie A,football-data.co.uk
+c04bb6c157fb4648,Portsmouth,England,Championship,football-data.co.uk
+fd1dfb24a1d3c030,Preston,England,Championship,football-data.co.uk
+91abb6af2d0d7932,QPR,England,Championship,football-data.co.uk
+dcde7302e1cfb2d3,RB Leipzig,Germany,Bundesliga,football-data.co.uk
+8b1ce0074b438a32,Real Madrid,Spain,La Liga,football-data.co.uk
+890d862df96b9038,Reims,France,Ligue 1,football-data.co.uk
+10a4d73ebea971d6,Rennes,France,Ligue 1,football-data.co.uk
+c18271fcf2cf012d,Roma,Italy,Serie A,football-data.co.uk
+9d371e95cffcb4ef,Salernitana,Italy,Serie A,football-data.co.uk
+cc19e3f043d3d3ae,Sampdoria,Italy,Serie A,football-data.co.uk
+e4043b8e0c98f24b,Sassuolo,Italy,Serie A,football-data.co.uk
+a14b45c878af43e4,Schalke 04,Germany,Bundesliga,football-data.co.uk
+08096ead20608f32,Sevilla,Spain,La Liga,football-data.co.uk
+4ccce4545372a6a4,Sheffield United,England,Championship,football-data.co.uk
+4ccce4545372a6a4,Sheffield United,England,Premier League,football-data.co.uk
+afd9d65c3e394c02,Sheffield Weds,England,Championship,football-data.co.uk
+673081d6ae483706,Sociedad,Spain,La Liga,football-data.co.uk
+df141c43990c52e3,Southampton,England,Championship,football-data.co.uk
+df141c43990c52e3,Southampton,England,Premier League,football-data.co.uk
+9a2303c385d60032,Spezia,Italy,Serie A,football-data.co.uk
+da705a0b0c4bfc79,St Etienne,France,Ligue 1,football-data.co.uk
+e2244303417d68b9,St Pauli,Germany,Bundesliga,football-data.co.uk
+f887eba0473ac3af,Stoke,England,Championship,football-data.co.uk
+f887eba0473ac3af,Stoke,England,Premier League,football-data.co.uk
+49acca45a43d8e41,Strasbourg,France,Ligue 1,football-data.co.uk
+48907469578fe0ac,Stuttgart,Germany,Bundesliga,football-data.co.uk
+2906fecfec81d068,Sunderland,England,Premier League,football-data.co.uk
+95344476ee4779e5,Swansea,England,Championship,football-data.co.uk
+95344476ee4779e5,Swansea,England,Premier League,football-data.co.uk
+4ceff10263025036,Torino,Italy,Serie A,football-data.co.uk
+8b5ce78c812b9637,Tottenham,England,Premier League,football-data.co.uk
+f7c0710de651536e,Toulouse,France,Ligue 1,football-data.co.uk
+0b19ae6ab8122c9c,Troyes,France,Ligue 1,football-data.co.uk
+18342b37c5816094,Udinese,Italy,Serie A,football-data.co.uk
+8d48fccf11f81337,Union Berlin,Germany,Bundesliga,football-data.co.uk
+209ddc110e9b9ac8,Valencia,Spain,La Liga,football-data.co.uk
+07417660a3534921,Valladolid,Spain,La Liga,football-data.co.uk
+a24b71a8870101f6,Vallecano,Spain,La Liga,football-data.co.uk
+0634c00c7bf43efd,Venezia,Italy,Serie A,football-data.co.uk
+566b87ef98798ecb,Verona,Italy,Serie A,football-data.co.uk
+4f50267c3870d4bc,Villarreal,Spain,La Liga,football-data.co.uk
+a9f96d068eafeae3,Watford,England,Championship,football-data.co.uk
+a9f96d068eafeae3,Watford,England,Premier League,football-data.co.uk
+a887f13681817126,Werder Bremen,Germany,Bundesliga,football-data.co.uk
+0b3dbfe05437196b,West Brom,England,Championship,football-data.co.uk
+0b3dbfe05437196b,West Brom,England,Premier League,football-data.co.uk
+b5fd792bc9399643,West Ham,England,Premier League,football-data.co.uk
+b27b38e7c8f65913,Wolfsburg,Germany,Bundesliga,football-data.co.uk
+ee5635134b87bba0,Wolves,England,Premier League,football-data.co.uk
+8864bbee7e37213f,Wrexham,England,Championship,football-data.co.uk

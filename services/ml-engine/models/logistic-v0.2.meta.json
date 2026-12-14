@@ -1,0 +1,38 @@
+{
+  "model_version": "logistic-v0.2",
+  "algorithm": "LogisticRegression (multinomial)",
+  "trained_at": "2026-12-14T11:09:35.158954+00:00",
+  "train_rows": 9213,
+  "test_rows": 2304,
+  "train_date_range": [
+    "2015-08-29",
+    "2025-05-24"
+  ],
+  "test_date_range": [
+    "2025-05-24",
+    "2026-05-24"
+  ],
+  "metrics": {
+    "accuracy": 0.4553,
+    "log_loss": 1.0477,
+    "brier": 0.6289,
+    "n": 2304
+  },
+  "feature_cols": [
+    "home_points_5",
+    "home_points_10",
+    "home_goals_for_5",
+    "home_goals_against_5",
+    "away_points_5",
+    "away_points_10",
+    "away_goals_for_5",
+    "away_goals_against_5",
+    "home_home_points_5",
+    "away_away_points_5",
+    "h2h_meetings",
+    "h2h_home_wins",
+    "h2h_draws",
+    "h2h_away_wins"
+  ],
+  "notes": "Chronological split. No future information used. Baseline model only."
+}

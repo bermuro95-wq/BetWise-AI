@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: ./services/api
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data:ro
+      - ./services/api:/app
+    environment:
+      - APP_ENV=development
+      - SECRET_KEY=dev-secret
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Optional PostgreSQL for later stages
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: betwise
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: betwise_ai
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    profiles:
+      - full
+
+volumes:
+  pgdata:
