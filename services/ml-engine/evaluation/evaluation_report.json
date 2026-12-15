@@ -1,0 +1,198 @@
+{
+  "model_version": "betwise-ml-v1",
+  "evaluation_type": "chronological_unseen_test",
+  "test_period": {
+    "start": "2025-01-01",
+    "end": "2026-05-24"
+  },
+  "test_rows": 3238,
+  "feature_count": 48,
+  "competitions": [
+    "Bundesliga",
+    "Championship",
+    "La Liga",
+    "Ligue 1",
+    "Premier League",
+    "Serie A"
+  ],
+  "classification": {
+    "1x2": {
+      "model_version": "betwise-ml-v1",
+      "task": "1x2",
+      "algorithm": "logistic_regression",
+      "rows": 3238,
+      "classes": [
+        "A",
+        "D",
+        "H"
+      ],
+      "accuracy": 0.4913526868437307,
+      "log_loss": 1.021964397071425,
+      "brier": 0.6120661651901729,
+      "macro_precision": 0.40890478115159623,
+      "macro_recall": 0.4254596115758282,
+      "macro_f1": 0.37555066665000725,
+      "weighted_precision": 0.43058183069156597,
+      "weighted_recall": 0.4913526868437307,
+      "weighted_f1": 0.42424292140031283,
+      "confusion_matrix": [
+        [
+          487,
+          34,
+          516
+        ],
+        [
+          268,
+          17,
+          533
+        ],
+        [
+          278,
+          18,
+          1087
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": 0.4714424007744434,
+          "recall": 0.46962391513982643,
+          "f1": 0.47053140096618357,
+          "support": 1037
+        },
+        "D": {
+          "precision": 0.2463768115942029,
+          "recall": 0.02078239608801956,
+          "f1": 0.038331454340473504,
+          "support": 818
+        },
+        "H": {
+          "precision": 0.5088951310861424,
+          "recall": 0.7859725234996384,
+          "f1": 0.6177891446433645,
+          "support": 1383
+        }
+      }
+    },
+    "over_25": {
+      "model_version": "betwise-ml-v1",
+      "task": "over_25",
+      "algorithm": "logistic_regression",
+      "rows": 3238,
+      "classes": [
+        "0",
+        "1"
+      ],
+      "accuracy": 0.5475602223594812,
+      "log_loss": 0.6855869995463351,
+      "brier": 0.4925531707844018,
+      "macro_precision": 0.5446750033213764,
+      "macro_recall": 0.5411387456822974,
+      "macro_f1": 0.5348622173691824,
+      "weighted_precision": 0.5451381404337837,
+      "weighted_recall": 0.5475602223594812,
+      "weighted_f1": 0.5383749365066856,
+      "confusion_matrix": [
+        [
+          619,
+          926
+        ],
+        [
+          539,
+          1154
+        ]
+      ],
+      "per_class": {
+        "0": {
+          "precision": 0.5345423143350605,
+          "recall": 0.4006472491909385,
+          "f1": 0.4580096189419164,
+          "support": 1545
+        },
+        "1": {
+          "precision": 0.5548076923076923,
+          "recall": 0.6816302421736562,
+          "f1": 0.6117148157964485,
+          "support": 1693
+        }
+      }
+    },
+    "btts": {
+      "model_version": "betwise-ml-v1",
+      "task": "btts",
+      "algorithm": "logistic_regression",
+      "rows": 3238,
+      "classes": [
+        "0",
+        "1"
+      ],
+      "accuracy": 0.5265596046942557,
+      "log_loss": 0.6921204304722731,
+      "brier": 0.4989008089635206,
+      "macro_precision": 0.5032412490759828,
+      "macro_recall": 0.5023636377627974,
+      "macro_f1": 0.47653265023264085,
+      "weighted_precision": 0.5073192244129813,
+      "weighted_recall": 0.5265596046942557,
+      "weighted_f1": 0.49142578952291177,
+      "confusion_matrix": [
+        [
+          352,
+          1118
+        ],
+        [
+          415,
+          1353
+        ]
+      ],
+      "per_class": {
+        "0": {
+          "precision": 0.4589308996088657,
+          "recall": 0.23945578231292516,
+          "f1": 0.3147071971390255,
+          "support": 1470
+        },
+        "1": {
+          "precision": 0.5475515985431,
+          "recall": 0.7652714932126696,
+          "f1": 0.6383581033262562,
+          "support": 1768
+        }
+      }
+    }
+  },
+  "regression": {
+    "home_goals": {
+      "model_version": "betwise-ml-v1",
+      "task": "home_goals",
+      "algorithm": "random_forest",
+      "rows": 3238,
+      "mae": 0.9735975352454181,
+      "rmse": 1.2041538309550652,
+      "mean_actual": 1.4913526868437308,
+      "mean_predicted": 1.5768155133439092,
+      "mean_error": -0.08546282650017852,
+      "within_1_goal": 0.5701050030883261,
+      "within_2_goals": 0.9320568252007412
+    },
+    "away_goals": {
+      "model_version": "betwise-ml-v1",
+      "task": "away_goals",
+      "algorithm": "random_forest",
+      "rows": 3238,
+      "mae": 0.87162972309312,
+      "rmse": 1.0917689754245752,
+      "mean_actual": 1.2479925880172946,
+      "mean_predicted": 1.274414009967486,
+      "mean_error": -0.02642142195019136,
+      "within_1_goal": 0.6192093885114268,
+      "within_2_goals": 0.9459542927733169
+    }
+  },
+  "limitations": [
+    "Historical test results do not guarantee future performance.",
+    "Test period ends on 2026-05-24.",
+    "Calibration bins are descriptive and depend on sample size.",
+    "No betting profitability is measured."
+  ],
+  "competition_count": 6
+}
