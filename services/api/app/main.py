@@ -14,6 +14,7 @@ from app.db.session import (
     close_database_connection,
 )
 from app.schemas.match import HealthResponse
+from app.services.ml_predictor import ml_predictor
 
 
 settings = get_settings()
@@ -24,10 +25,31 @@ async def lifespan(app: FastAPI):
     # Verify the PostgreSQL connection at startup.
     await check_database_connection()
 
-    print("BetWise AI API started successfully.")
     print("Supabase PostgreSQL connection: OK")
 
+    # Load the five trained ML models.
+    try:
+        ml_predictor.load()
+
+        app.state.ml_models_loaded = True
+
+        print("BetWise AI ML models loaded successfully.")
+        print(f"Model version: {ml_predictor.MODEL_VERSION}")
+        print(f"Models loaded: {len(ml_predictor.models)}")
+        print(f"Features available: {len(ml_predictor.feature_cols)}")
+
+    except Exception as exc:
+        app.state.ml_models_loaded = False
+
+        print(f"WARNING: ML models could not be loaded: {exc}")
+        print("The API will use the statistical fallback where possible.")
+
+    print("BetWise AI API started successfully.")
+
     yield
+
+    # Release ML model references.
+    ml_predictor.unload()
 
     # Close the database connection pool.
     await close_database_connection()
@@ -67,7 +89,6 @@ app.include_router(predictions.router, prefix=settings.api_v1_prefix)
 
 @app.get("/health", response_model=HealthResponse, tags=["system"])
 async def health():
-    # Read platform statistics directly from PostgreSQL.
     query = text("""
         SELECT
             (SELECT COUNT(*) FROM matches) AS matches_loaded,
@@ -111,4 +132,9 @@ def root():
         "health": "/health",
         "api": settings.api_v1_prefix,
         "database": "PostgreSQL",
+        "ml_models": (
+            "loaded"
+            if getattr(app.state, "ml_models_loaded", False)
+            else "unavailable"
+        ),
     }

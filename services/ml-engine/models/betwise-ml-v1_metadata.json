@@ -1,0 +1,139 @@
+{
+  "model_version": "betwise-ml-v1",
+  "trained_at": "2026-12-15T07:03:40.129815+00:00",
+  "dataset_rows": 11740,
+  "feature_count": 48,
+  "feature_cols": [
+    "home_played_5",
+    "home_wins_5",
+    "home_draws_5",
+    "home_losses_5",
+    "home_goals_for_5",
+    "home_goals_against_5",
+    "home_points_5",
+    "home_avg_points_5",
+    "home_gd_5",
+    "home_played_10",
+    "home_wins_10",
+    "home_draws_10",
+    "home_losses_10",
+    "home_goals_for_10",
+    "home_goals_against_10",
+    "home_points_10",
+    "home_avg_points_10",
+    "home_gd_10",
+    "away_played_5",
+    "away_wins_5",
+    "away_draws_5",
+    "away_losses_5",
+    "away_goals_for_5",
+    "away_goals_against_5",
+    "away_points_5",
+    "away_avg_points_5",
+    "away_gd_5",
+    "away_played_10",
+    "away_wins_10",
+    "away_draws_10",
+    "away_losses_10",
+    "away_goals_for_10",
+    "away_goals_against_10",
+    "away_points_10",
+    "away_avg_points_10",
+    "away_gd_10",
+    "home_H_played_5",
+    "home_H_points_5",
+    "home_H_avg_pts_5",
+    "away_A_played_5",
+    "away_A_points_5",
+    "away_A_avg_pts_5",
+    "h2h_meetings",
+    "h2h_home_wins",
+    "h2h_draws",
+    "h2h_away_wins",
+    "competition",
+    "country"
+  ],
+  "split": {
+    "train": [
+      "2015-08-08",
+      "2023-12-31"
+    ],
+    "validation": [
+      "2024-01-01",
+      "2024-12-30"
+    ],
+    "test": [
+      "2025-01-01",
+      "2026-05-24"
+    ]
+  },
+  "results": {
+    "1x2": {
+      "selected_model": "logistic_regression",
+      "validation_log_loss": 1.00385,
+      "test_metrics": {
+        "accuracy": 0.49135,
+        "log_loss": 1.02196,
+        "brier": 0.61207,
+        "rows": 3238
+      },
+      "model_path": "services\\ml-engine\\models\\betwise-ml-v1_1x2.joblib",
+      "classes": [
+        "A",
+        "D",
+        "H"
+      ]
+    },
+    "over_25": {
+      "selected_model": "logistic_regression",
+      "validation_log_loss": 0.67907,
+      "test_metrics": {
+        "accuracy": 0.54756,
+        "log_loss": 0.68559,
+        "brier": 0.49255,
+        "rows": 3238
+      },
+      "model_path": "services\\ml-engine\\models\\betwise-ml-v1_over_25.joblib",
+      "classes": [
+        "0",
+        "1"
+      ]
+    },
+    "btts": {
+      "selected_model": "logistic_regression",
+      "validation_log_loss": 0.68259,
+      "test_metrics": {
+        "accuracy": 0.52656,
+        "log_loss": 0.69212,
+        "brier": 0.4989,
+        "rows": 3238
+      },
+      "model_path": "services\\ml-engine\\models\\betwise-ml-v1_btts.joblib",
+      "classes": [
+        "0",
+        "1"
+      ]
+    },
+    "home_goals": {
+      "selected_model": "random_forest",
+      "validation_mae": 0.99304,
+      "test_metrics": {
+        "mae": 0.9736,
+        "rmse": 1.20415,
+        "rows": 3238
+      },
+      "model_path": "services\\ml-engine\\models\\betwise-ml-v1_home_goals.joblib"
+    },
+    "away_goals": {
+      "selected_model": "random_forest",
+      "validation_mae": 0.91519,
+      "test_metrics": {
+        "mae": 0.87163,
+        "rmse": 1.09177,
+        "rows": 3238
+      },
+      "model_path": "services\\ml-engine\\models\\betwise-ml-v1_away_goals.joblib"
+    }
+  },
+  "notes": "Chronological evaluation. Test period was not used for model selection. Features exclude match outcomes and target columns."
+}
