@@ -1,5 +1,9 @@
 
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
 const links = [
   { href: "/", label: "Dashboard" },
@@ -10,12 +14,21 @@ const links = [
 ];
 
 export function Nav() {
+  const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(false);
+
+  // Close the mobile menu whenever the page changes.
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
+
   return (
     <header className="sticky top-0 z-50 border-b border-gray-800 bg-pitch-900/95 backdrop-blur">
       <div className="mx-auto flex min-h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2 font-bold text-lg tracking-tight"
+          onClick={() => setIsOpen(false)}
+          className="flex shrink-0 items-center gap-2 text-lg font-bold tracking-tight"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-sm">
             BW
@@ -43,27 +56,46 @@ export function Nav() {
         </div>
 
         {/* Mobile navigation */}
-        <details className="relative lg:hidden">
-          <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-lg border border-gray-700 px-3 text-sm text-gray-200 hover:bg-gray-800 [&::-webkit-details-marker]:hidden">
-            <span className="text-lg" aria-hidden="true">☰</span>
-            <span>Menu</span>
-          </summary>
+        <div className="relative lg:hidden">
+          <button
+            type="button"
+            onClick={() => setIsOpen((previous) => !previous)}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            className="flex min-h-10 items-center gap-2 rounded-lg border border-gray-700 px-3 text-sm text-gray-200 transition hover:bg-gray-800"
+          >
+            <span className="text-lg" aria-hidden="true">
+              {isOpen ? "×" : "☰"}
+            </span>
+            <span>{isOpen ? "Close" : "Menu"}</span>
+          </button>
 
-          <nav className="absolute right-0 top-full mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-gray-700 bg-pitch-900 p-2 shadow-2xl">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="block rounded-lg px-4 py-3 text-sm text-gray-200 transition hover:bg-gray-800 hover:text-white"
-              >
-                {link.label}
-              </Link>
-            ))}
-            <div className="border-t border-gray-700 px-4 py-3 text-xs text-gray-400">
-              EN · አማ · Om
-            </div>
-          </nav>
-        </details>
+          {isOpen && (
+            <nav
+              id="mobile-navigation"
+              className="absolute right-0 top-full z-50 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-gray-700 bg-pitch-900 p-2 shadow-2xl"
+            >
+              {links.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className={`block rounded-lg px-4 py-3 text-sm transition hover:bg-gray-800 hover:text-white ${
+                    pathname === link.href
+                      ? "bg-gray-800 text-white"
+                      : "text-gray-200"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+
+              <div className="border-t border-gray-700 px-4 py-3 text-xs text-gray-400">
+                EN · አማ · Om
+              </div>
+            </nav>
+          )}
+        </div>
       </div>
     </header>
   );
