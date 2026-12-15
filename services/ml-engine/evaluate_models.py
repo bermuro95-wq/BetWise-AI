@@ -1,4 +1,3 @@
-
 import json
 import warnings
 from functools import lru_cache
@@ -10,6 +9,7 @@ import pandas as pd
 
 from sklearn.metrics import (
     accuracy_score,
+    brier_score_loss,
     confusion_matrix,
     precision_recall_fscore_support,
     log_loss,
@@ -285,6 +285,33 @@ def classification_report(task, df):
         zero_division=0,
     )
 
+    # Use the conventional binary Brier score for binary tasks.
+    # Keep the multiclass Brier definition for 1X2.
+    if task in ("over_25", "btts"):
+        if "1" not in classes:
+            raise ValueError(
+                f"Positive class '1' not found for binary task: {task}"
+            )
+
+        brier = brier_score_loss(
+            (y_true == "1").astype(int),
+            y_prob[:, classes.index("1")],
+        )
+    else:
+        one_hot = np.eye(len(classes))[
+            [
+                classes.index(label)
+                for label in y_true
+            ]
+        ]
+
+        brier = np.mean(
+            np.sum(
+                (one_hot - y_prob) ** 2,
+                axis=1,
+            )
+        )
+
     metrics = {
         "model_version": VERSION,
         "task": task,
@@ -297,21 +324,7 @@ def classification_report(task, df):
             y_prob,
             labels=classes,
         ),
-        "brier": float(
-            np.mean(
-                np.sum(
-                    (
-                        np.eye(len(classes))[
-                            [
-                                classes.index(label)
-                                for label in y_true
-                            ]
-                        ] - y_prob
-                    ) ** 2,
-                    axis=1,
-                )
-            )
-        ),
+        "brier": float(brier),
         "macro_precision": macro[0],
         "macro_recall": macro[1],
         "macro_f1": macro[2],
@@ -623,6 +636,7 @@ def main():
             f"Algorithm: {metrics['algorithm']} | "
             f"Accuracy: {metrics['accuracy']:.5f} | "
             f"Log loss: {metrics['log_loss']:.5f} | "
+            f"Brier: {metrics['brier']:.5f} | "
             f"Macro F1: {metrics['macro_f1']:.5f}"
         )
 
