@@ -113,16 +113,18 @@ function MetricCard({
   warning?: boolean;
 }) {
   return (
-    <div className="card">
-      <p className="text-sm text-gray-400">{label}</p>
+    <div className="card min-w-0 overflow-hidden">
+      <p className="text-sm text-gray-400 break-words">{label}</p>
       <p
-        className={`text-2xl font-bold mt-2 ${
+        className={`mt-2 text-xl sm:text-2xl font-bold break-words tabular-nums ${
           warning ? "text-amber-400" : "text-white"
         }`}
       >
         {value}
       </p>
-      <p className="text-xs text-gray-500 mt-2">{description}</p>
+      <p className="mt-2 text-xs text-gray-500 break-words">
+        {description}
+      </p>
     </div>
   );
 }
@@ -137,10 +139,10 @@ function ProgressBar({
   const width = Math.max(0, Math.min(value * 100, 100));
 
   return (
-    <div className="space-y-2">
-      <div className="flex justify-between text-sm">
-        <span className="text-gray-300">{label}</span>
-        <span className="text-gray-400 tabular-nums">
+    <div className="min-w-0 space-y-2">
+      <div className="flex flex-wrap justify-between gap-2 text-sm">
+        <span className="text-gray-300 break-words">{label}</span>
+        <span className="text-gray-400 tabular-nums shrink-0">
           {percent(value)}
         </span>
       </div>
@@ -163,9 +165,13 @@ function SectionTitle({
   description: string;
 }) {
   return (
-    <div className="mb-5">
-      <h2 className="text-xl font-bold text-white">{title}</h2>
-      <p className="text-sm text-gray-400 mt-1">{description}</p>
+    <div className="mb-5 min-w-0">
+      <h2 className="text-xl font-bold text-white break-words">
+        {title}
+      </h2>
+      <p className="mt-1 text-sm text-gray-400 break-words">
+        {description}
+      </p>
     </div>
   );
 }
@@ -178,46 +184,48 @@ function ConfusionMatrix({
   labels: string[];
 }) {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm text-center">
-        <thead>
-          <tr>
-            <th className="p-3 text-gray-500 text-left">
-              Actual / Predicted
-            </th>
-            {labels.map((label) => (
-              <th key={label} className="p-3 text-gray-300">
-                {label}
+    <div className="w-full min-w-0">
+      <div className="w-full min-w-0 overflow-x-auto">
+        <table className="w-full min-w-[420px] text-sm text-center">
+          <thead>
+            <tr>
+              <th className="p-3 text-gray-500 text-left">
+                Actual / Predicted
               </th>
-            ))}
-          </tr>
-        </thead>
-
-        <tbody>
-          {matrix.map((row, rowIndex) => (
-            <tr key={rowIndex} className="border-t border-gray-800">
-              <th className="p-3 text-left text-gray-300">
-                {labels[rowIndex]}
-              </th>
-
-              {row.map((value, columnIndex) => (
-                <td
-                  key={columnIndex}
-                  className={`p-3 font-semibold ${
-                    rowIndex === columnIndex
-                      ? "bg-emerald-500/10 text-emerald-400"
-                      : "text-gray-400"
-                  }`}
-                >
-                  {value.toLocaleString()}
-                </td>
+              {labels.map((label) => (
+                <th key={label} className="p-3 text-gray-300">
+                  {label}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
 
-      <p className="text-xs text-gray-500 mt-3">
+          <tbody>
+            {matrix.map((row, rowIndex) => (
+              <tr key={rowIndex} className="border-t border-gray-800">
+                <th className="p-3 text-left text-gray-300">
+                  {labels[rowIndex]}
+                </th>
+
+                {row.map((value, columnIndex) => (
+                  <td
+                    key={columnIndex}
+                    className={`p-3 font-semibold ${
+                      rowIndex === columnIndex
+                        ? "bg-emerald-500/10 text-emerald-400"
+                        : "text-gray-400"
+                    }`}
+                  >
+                    {value.toLocaleString()}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <p className="mt-3 text-xs text-gray-500">
         Rows represent actual classes. Columns represent predicted classes.
       </p>
     </div>
@@ -236,19 +244,21 @@ function ClassificationSection({
   classLabels: Record<string, string>;
 }) {
   return (
-    <section className="card space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h3 className="text-lg font-bold">{title}</h3>
-          <p className="text-sm text-gray-400 mt-1">{description}</p>
+    <section className="card min-w-0 space-y-6 overflow-hidden">
+      <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h3 className="text-lg font-bold break-words">{title}</h3>
+          <p className="mt-1 text-sm text-gray-400 break-words">
+            {description}
+          </p>
         </div>
 
-        <span className="badge bg-blue-500/10 text-blue-400">
+        <span className="badge max-w-full break-words bg-blue-500/10 text-blue-400">
           {metrics.algorithm.replaceAll("_", " ")}
         </span>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid min-w-0 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <MetricCard
           label="Accuracy"
           value={percent(metrics.accuracy)}
@@ -271,19 +281,19 @@ function ClassificationSection({
         />
       </div>
 
-      <div>
-        <h4 className="font-semibold text-sm mb-4">
+      <div className="min-w-0">
+        <h4 className="mb-4 text-sm font-semibold">
           Performance by class
         </h4>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm text-left">
-            <thead className="text-gray-500 border-b border-gray-800">
+        <div className="w-full min-w-0 overflow-x-auto">
+          <table className="w-full min-w-[560px] text-sm text-left">
+            <thead className="border-b border-gray-800 text-gray-500">
               <tr>
                 <th className="py-3 pr-3">Class</th>
-                <th className="py-3 px-3">Precision</th>
-                <th className="py-3 px-3">Recall</th>
-                <th className="py-3 px-3">F1</th>
+                <th className="px-3 py-3">Precision</th>
+                <th className="px-3 py-3">Recall</th>
+                <th className="px-3 py-3">F1</th>
                 <th className="py-3 pl-3">Samples</th>
               </tr>
             </thead>
@@ -300,19 +310,19 @@ function ClassificationSection({
                     <td className="py-3 pr-3 font-medium">
                       {classLabels[key] || key}
                     </td>
-                    <td className="py-3 px-3 tabular-nums">
+                    <td className="px-3 py-3 tabular-nums">
                       {percent(item.precision)}
                     </td>
                     <td
-                      className={`py-3 px-3 tabular-nums ${
+                      className={`px-3 py-3 tabular-nums ${
                         title === "Match Result (1X2)" && key === "D"
-                          ? "text-amber-400 font-bold"
+                          ? "font-bold text-amber-400"
                           : ""
                       }`}
                     >
                       {percent(item.recall)}
                     </td>
-                    <td className="py-3 px-3 tabular-nums">
+                    <td className="px-3 py-3 tabular-nums">
                       {percent(item.f1)}
                     </td>
                     <td className="py-3 pl-3 tabular-nums">
@@ -326,8 +336,8 @@ function ClassificationSection({
         </div>
       </div>
 
-      <div>
-        <h4 className="font-semibold text-sm mb-3">
+      <div className="min-w-0">
+        <h4 className="mb-3 text-sm font-semibold">
           Confusion matrix
         </h4>
         <ConfusionMatrix
@@ -338,7 +348,7 @@ function ClassificationSection({
         />
       </div>
 
-      <div className="grid sm:grid-cols-3 gap-4">
+      <div className="grid min-w-0 grid-cols-1 sm:grid-cols-3 gap-4">
         <ProgressBar
           label="Macro precision"
           value={metrics.macro_precision}
@@ -364,15 +374,15 @@ function RegressionSection({
   metrics: RegressionMetrics;
 }) {
   return (
-    <section className="card space-y-5">
-      <div className="flex justify-between items-center gap-3">
-        <h3 className="font-bold text-lg">{title}</h3>
-        <span className="badge bg-purple-500/10 text-purple-400">
+    <section className="card min-w-0 space-y-5 overflow-hidden">
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+        <h3 className="text-lg font-bold break-words">{title}</h3>
+        <span className="badge max-w-full break-words bg-purple-500/10 text-purple-400">
           {metrics.algorithm.replaceAll("_", " ")}
         </span>
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid min-w-0 grid-cols-1 sm:grid-cols-2 gap-3">
         <MetricCard
           label="MAE"
           value={decimal(metrics.mae)}
@@ -395,8 +405,8 @@ function RegressionSection({
         />
       </div>
 
-      <div>
-        <h4 className="text-sm font-semibold mb-3">
+      <div className="min-w-0">
+        <h4 className="mb-3 text-sm font-semibold">
           Prediction tolerance
         </h4>
         <div className="space-y-4">
@@ -411,9 +421,9 @@ function RegressionSection({
         </div>
       </div>
 
-      <p className="text-sm text-gray-400">
+      <p className="text-sm text-gray-400 break-words">
         Mean prediction error:{" "}
-        <span className="text-white font-semibold">
+        <span className="font-semibold text-white">
           {metrics.mean_error > 0 ? "+" : ""}
           {decimal(metrics.mean_error)}
         </span>
@@ -545,56 +555,58 @@ function CalibrationSection({
   }
 
   return (
-    <section className="card space-y-5">
-      <div>
-        <h3 className="font-bold text-lg">{title}</h3>
-        <p className="text-sm text-gray-400 mt-1">{description}</p>
+    <section className="card min-w-0 space-y-5 overflow-hidden">
+      <div className="min-w-0">
+        <h3 className="text-lg font-bold break-words">{title}</h3>
+        <p className="mt-1 text-sm text-gray-400 break-words">
+          {description}
+        </p>
       </div>
 
       <div className="flex flex-wrap gap-4 text-xs text-gray-400">
         <span className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-sm bg-brand-500" />
+          <span className="h-2.5 w-2.5 rounded-sm bg-brand-500" />
           Predicted probability
         </span>
         <span className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-sm bg-emerald-400" />
+          <span className="h-2.5 w-2.5 rounded-sm bg-emerald-400" />
           Observed frequency
         </span>
       </div>
 
-      <div className="space-y-5">
+      <div className="min-w-0 space-y-5">
         {sortedRows.map((row) => (
           <div
             key={`${row.task}-${row.class}-${row.bin}`}
             className="border-b border-gray-800/70 pb-4 last:border-0"
           >
-            <div className="flex justify-between gap-3 mb-3">
-              <div>
-                <p className="text-sm font-medium text-gray-200">
+            <div className="mb-3 flex flex-wrap justify-between gap-2">
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-gray-200 break-words">
                   {classLabel} · Bin {row.bin}
                 </p>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="mt-1 text-xs text-gray-500 break-words">
                   Probability range: {percent(row.lower_probability)}–
                   {percent(row.upper_probability)}
                 </p>
               </div>
 
-              <span className="text-xs text-gray-400 whitespace-nowrap">
+              <span className="shrink-0 text-xs text-gray-400">
                 {row.samples.toLocaleString()} samples
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-1">
-                <div className="flex justify-between text-xs">
+            <div className="grid min-w-0 grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="min-w-0 space-y-1">
+                <div className="flex justify-between gap-2 text-xs">
                   <span className="text-gray-400">Predicted</span>
                   <span className="text-gray-200">
                     {percent(row.mean_predicted_probability)}
                   </span>
                 </div>
-                <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                <div className="h-2 overflow-hidden rounded-full bg-gray-800">
                   <div
-                    className="h-full bg-brand-500 rounded-full"
+                    className="h-full rounded-full bg-brand-500"
                     style={{
                       width: `${Math.min(
                         100,
@@ -605,16 +617,16 @@ function CalibrationSection({
                 </div>
               </div>
 
-              <div className="space-y-1">
-                <div className="flex justify-between text-xs">
+              <div className="min-w-0 space-y-1">
+                <div className="flex justify-between gap-2 text-xs">
                   <span className="text-gray-400">Observed</span>
                   <span className="text-gray-200">
                     {percent(row.observed_frequency)}
                   </span>
                 </div>
-                <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                <div className="h-2 overflow-hidden rounded-full bg-gray-800">
                   <div
-                    className="h-full bg-emerald-400 rounded-full"
+                    className="h-full rounded-full bg-emerald-400"
                     style={{
                       width: `${Math.min(
                         100,
@@ -663,13 +675,13 @@ function CalibrationDashboard({
   );
 
   return (
-    <section className="space-y-5">
+    <section className="min-w-0 space-y-5">
       <SectionTitle
         title="Probability calibration"
         description="Compare model confidence with the observed frequency of outcomes in the historical test dataset."
       />
 
-      <div className="grid lg:grid-cols-2 gap-4">
+      <div className="grid min-w-0 grid-cols-1 lg:grid-cols-2 gap-4">
         <CalibrationSection
           title="1X2 · Away win"
           description="Away-win probability reliability."
@@ -724,22 +736,22 @@ function CompetitionDashboard({
   );
 
   return (
-    <section className="card space-y-5">
+    <section className="card min-w-0 space-y-5 overflow-hidden">
       <SectionTitle
         title="Competition performance"
         description="Compare historical model performance across the six evaluated football competitions."
       />
 
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm text-left">
+      <div className="w-full min-w-0 overflow-x-auto">
+        <table className="w-full min-w-[780px] text-sm text-left">
           <thead>
             <tr className="border-b border-gray-800 text-gray-400">
               <th className="py-3 pr-4">Competition</th>
-              <th className="py-3 px-3">Matches</th>
-              <th className="py-3 px-3">1X2 accuracy</th>
-              <th className="py-3 px-3">Over 2.5 accuracy</th>
-              <th className="py-3 px-3">BTTS accuracy</th>
-              <th className="py-3 px-3">Home MAE</th>
+              <th className="px-3 py-3">Matches</th>
+              <th className="px-3 py-3">1X2 accuracy</th>
+              <th className="px-3 py-3">Over 2.5 accuracy</th>
+              <th className="px-3 py-3">BTTS accuracy</th>
+              <th className="px-3 py-3">Home MAE</th>
               <th className="py-3 pl-3">Away MAE</th>
             </tr>
           </thead>
@@ -750,28 +762,28 @@ function CompetitionDashboard({
                 key={item.competition}
                 className="border-b border-gray-800/70"
               >
-                <td className="py-4 pr-4 font-medium text-white whitespace-nowrap">
+                <td className="py-4 pr-4 font-medium text-white">
                   {item.competition}
                 </td>
-                <td className="py-4 px-3 text-gray-300 tabular-nums">
+                <td className="px-3 py-4 tabular-nums text-gray-300">
                   {item.matches.toLocaleString()}
                 </td>
-                <td className="py-4 px-3 tabular-nums">
+                <td className="px-3 py-4 tabular-nums">
                   {item.oneXTwoAccuracy === null
                     ? "—"
                     : percent(item.oneXTwoAccuracy)}
                 </td>
-                <td className="py-4 px-3 tabular-nums">
+                <td className="px-3 py-4 tabular-nums">
                   {item.overAccuracy === null
                     ? "—"
                     : percent(item.overAccuracy)}
                 </td>
-                <td className="py-4 px-3 tabular-nums">
+                <td className="px-3 py-4 tabular-nums">
                   {item.bttsAccuracy === null
                     ? "—"
                     : percent(item.bttsAccuracy)}
                 </td>
-                <td className="py-4 px-3 tabular-nums">
+                <td className="px-3 py-4 tabular-nums">
                   {item.homeMae === null
                     ? "—"
                     : decimal(item.homeMae)}
@@ -787,23 +799,23 @@ function CompetitionDashboard({
         </table>
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-4">
-        <div className="rounded-lg bg-gray-800/50 p-4">
-          <h3 className="font-semibold text-sm">
+      <div className="grid min-w-0 grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="min-w-0 rounded-lg bg-gray-800/50 p-4">
+          <h3 className="text-sm font-semibold">
             Classification metrics
           </h3>
-          <p className="text-xs text-gray-400 mt-2">
+          <p className="mt-2 text-xs text-gray-400">
             Accuracy is the proportion of correctly classified
             matches. Higher values indicate more correct
             classifications in the evaluated sample.
           </p>
         </div>
 
-        <div className="rounded-lg bg-gray-800/50 p-4">
-          <h3 className="font-semibold text-sm">
+        <div className="min-w-0 rounded-lg bg-gray-800/50 p-4">
+          <h3 className="text-sm font-semibold">
             Goal prediction metrics
           </h3>
-          <p className="text-xs text-gray-400 mt-2">
+          <p className="mt-2 text-xs text-gray-400">
             MAE is the mean absolute goal prediction error.
             Lower values indicate smaller average errors.
           </p>
@@ -834,11 +846,11 @@ export default async function PerformancePage() {
     ]);
   } catch {
     return (
-      <div className="card">
+      <div className="card min-w-0">
         <h1 className="text-2xl font-bold">
           Model Performance
         </h1>
-        <p className="text-red-400 mt-3">
+        <p className="mt-3 break-words text-red-400">
           Evaluation data could not be loaded. Check that these
           files exist in apps/web/public:
           evaluation_report.json, calibration_metrics.csv,
@@ -852,22 +864,22 @@ export default async function PerformancePage() {
   const drawMetrics = oneXTwo.per_class["D"];
 
   return (
-    <div className="space-y-8 pb-10">
-      <section className="space-y-3">
+    <div className="min-w-0 space-y-8 overflow-hidden pb-10">
+      <section className="min-w-0 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <span className="badge bg-blue-500/10 text-blue-400">
             Historical evaluation
           </span>
-          <span className="badge bg-gray-700 text-gray-300">
+          <span className="badge max-w-full break-words bg-gray-700 text-gray-300">
             {report.model_version}
           </span>
         </div>
 
-        <h1 className="text-3xl sm:text-4xl font-bold">
+        <h1 className="text-2xl font-bold sm:text-3xl lg:text-4xl break-words">
           Model Performance
         </h1>
 
-        <p className="text-gray-400 max-w-3xl">
+        <p className="max-w-3xl break-words text-gray-400">
           Explore how BetWise AI performed on historical,
           previously unseen football matches. Metrics are
           calculated from the evaluation dataset, not live
@@ -875,7 +887,7 @@ export default async function PerformancePage() {
         </p>
       </section>
 
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <section className="grid min-w-0 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <MetricCard
           label="Test matches"
           value={report.test_rows.toLocaleString()}
@@ -898,16 +910,16 @@ export default async function PerformancePage() {
         />
       </section>
 
-      <section className="card border-amber-500/30 bg-amber-500/5">
-        <div className="flex flex-wrap justify-between gap-3">
-          <div>
-            <p className="text-amber-400 text-sm font-semibold">
+      <section className="card min-w-0 overflow-hidden border border-amber-500/30 bg-amber-500/5">
+        <div className="flex min-w-0 flex-wrap justify-between gap-4">
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold text-amber-400">
               Important model limitation
             </p>
-            <h2 className="text-xl font-bold mt-2">
+            <h2 className="mt-2 text-lg font-bold break-words sm:text-xl">
               1X2 draw recall: {percent(drawMetrics.recall)}
             </h2>
-            <p className="text-sm text-gray-300 mt-2 max-w-2xl">
+            <p className="mt-2 max-w-2xl break-words text-sm text-gray-300">
               The model correctly identified only a small
               proportion of actual draws in the test dataset.
               This is a significant weakness in match-result
@@ -915,13 +927,13 @@ export default async function PerformancePage() {
             </p>
           </div>
 
-          <div className="text-4xl font-bold text-amber-400">
+          <div className="shrink-0 text-3xl font-bold text-amber-400 sm:text-4xl">
             {percent(drawMetrics.recall)}
           </div>
         </div>
       </section>
 
-      <section className="space-y-5">
+      <section className="min-w-0 space-y-5">
         <SectionTitle
           title="Classification performance"
           description="Evaluation metrics for match outcomes and goal-related markets."
@@ -959,13 +971,13 @@ export default async function PerformancePage() {
         />
       </section>
 
-      <section className="space-y-5">
+      <section className="min-w-0 space-y-5">
         <SectionTitle
           title="Expected goals performance"
           description="Regression evaluation for predicted home and away goals."
         />
 
-        <div className="grid lg:grid-cols-2 gap-4">
+        <div className="grid min-w-0 grid-cols-1 lg:grid-cols-2 gap-4">
           <RegressionSection
             title="Home goals"
             metrics={report.regression.home_goals}
@@ -984,7 +996,7 @@ export default async function PerformancePage() {
         competitionNames={report.competitions}
       />
 
-      <section className="card space-y-4">
+      <section className="card min-w-0 space-y-4 overflow-hidden">
         <SectionTitle
           title="Evaluation coverage"
           description="Competitions included in the historical test dataset."
@@ -994,7 +1006,7 @@ export default async function PerformancePage() {
           {report.competitions.map((competition) => (
             <span
               key={competition}
-              className="badge bg-gray-800 text-gray-300 px-3 py-2"
+              className="badge max-w-full break-words bg-gray-800 px-3 py-2 text-gray-300"
             >
               {competition}
             </span>
@@ -1002,56 +1014,58 @@ export default async function PerformancePage() {
         </div>
       </section>
 
-      <section className="card space-y-4">
+      <section className="card min-w-0 space-y-4 overflow-hidden">
         <SectionTitle
           title="Methodology and transparency"
           description="Details about the evaluation and its limitations."
         />
 
-        <div className="grid sm:grid-cols-2 gap-4 text-sm">
-          <div>
+        <div className="grid min-w-0 grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <div className="min-w-0">
             <p className="text-gray-500">Evaluation type</p>
-            <p className="text-white mt-1">
+            <p className="mt-1 break-words text-white">
               {report.evaluation_type.replaceAll("_", " ")}
             </p>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <p className="text-gray-500">Model version</p>
-            <p className="text-white mt-1">
+            <p className="mt-1 break-words text-white">
               {report.model_version}
             </p>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <p className="text-gray-500">Test sample size</p>
-            <p className="text-white mt-1">
+            <p className="mt-1 break-words text-white">
               {report.test_rows.toLocaleString()} matches
             </p>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <p className="text-gray-500">Feature count</p>
-            <p className="text-white mt-1">
+            <p className="mt-1 text-white">
               {report.feature_count}
             </p>
           </div>
         </div>
 
         <div className="border-t border-gray-800 pt-4">
-          <h3 className="font-semibold mb-3">
+          <h3 className="mb-3 font-semibold">
             Known limitations
           </h3>
 
-          <ul className="list-disc pl-5 space-y-2 text-sm text-gray-400">
+          <ul className="list-disc space-y-2 pl-5 text-sm text-gray-400">
             {report.limitations.map((limitation, index) => (
-              <li key={index}>{limitation}</li>
+              <li key={index} className="break-words">
+                {limitation}
+              </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <p className="text-xs text-gray-500 text-center">
+      <p className="px-2 text-center text-xs text-gray-500">
         BetWise AI provides informational football analytics only.
         Historical performance does not guarantee future results.
         No betting profitability is measured or promised.
