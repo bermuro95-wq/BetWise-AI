@@ -1,5 +1,4 @@
-
-from functools import lru_cache
+﻿from functools import lru_cache
 from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -56,6 +55,7 @@ class Settings(BaseSettings):
 
     # Database
     database_url: str
+    api_football_key: str | None = None
 
     # Data directories
     data_dir: Path = _find_data_dir()

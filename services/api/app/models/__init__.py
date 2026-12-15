@@ -1,5 +1,4 @@
-
-from app.models.reference import (
+﻿from app.models.reference import (
     Country,
     Language,
     Competition,
@@ -12,6 +11,12 @@ from app.models.match import (
     Match,
     MatchStatistic,
     MatchTeamForm,
+)
+
+from app.models.external_ids import (
+    ExternalTeamID,
+    ExternalCompetitionID,
+    ExternalMatchID,
 )
 
 from app.models.user import (
