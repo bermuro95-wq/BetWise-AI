@@ -4,12 +4,16 @@ from datetime import datetime, timezone
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
 
 from app.api.v1 import competitions, matches, predictions, teams
 from app.core.config import get_settings
-from app.db.session import check_database_connection, close_database_connection
+from app.db.session import (
+    engine,
+    check_database_connection,
+    close_database_connection,
+)
 from app.schemas.match import HealthResponse
-from app.services.data_loader import get_store
 
 
 settings = get_settings()
@@ -17,19 +21,15 @@ settings = get_settings()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Check PostgreSQL connection when the API starts.
+    # Verify the PostgreSQL connection at startup.
     await check_database_connection()
 
-    # Load existing football CSV data.
-    get_store()
-
     print("BetWise AI API started successfully.")
-    print("PostgreSQL connection: OK")
-    print("CSV data store: loaded")
+    print("Supabase PostgreSQL connection: OK")
 
     yield
 
-    # Close PostgreSQL connection pool when the API stops.
+    # Close the database connection pool.
     await close_database_connection()
 
     print("BetWise AI API shut down successfully.")
@@ -66,9 +66,29 @@ app.include_router(predictions.router, prefix=settings.api_v1_prefix)
 
 
 @app.get("/health", response_model=HealthResponse, tags=["system"])
-def health():
-    store = get_store()
-    stats = store.health_stats()
+async def health():
+    # Read platform statistics directly from PostgreSQL.
+    query = text("""
+        SELECT
+            (SELECT COUNT(*) FROM matches) AS matches_loaded,
+            (SELECT COUNT(*) FROM teams) AS teams_loaded,
+            (SELECT COUNT(*) FROM competitions) AS competitions_loaded,
+            (
+                SELECT
+                    CASE
+                        WHEN COUNT(*) = 0 THEN NULL
+                        ELSE
+                            TO_CHAR(MIN(match_date), 'YYYY-MM-DD')
+                            || ' → ' ||
+                            TO_CHAR(MAX(match_date), 'YYYY-MM-DD')
+                    END
+                FROM matches
+            ) AS data_date_range
+    """)
+
+    async with engine.connect() as connection:
+        result = await connection.execute(query)
+        stats = result.mappings().one()
 
     return HealthResponse(
         status="ok",
