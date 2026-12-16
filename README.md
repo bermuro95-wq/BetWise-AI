@@ -17,6 +17,28 @@
 
 ---
 
+## 📑 Table of Contents
+
+| Section | Description | Link |
+| :--- | :--- | :--- |
+| **💬 Introduction** | Welcome & platform mission | [![Quick Hello](https://img.shields.io/badge/Quick_Hello-2563EB?style=for-the-badge&logo=readme&logoColor=white)](#-a-quick-hello) |
+| **✨ Vision** | Why BetWise AI exists | [![Why BetWise](https://img.shields.io/badge/Why_BetWise-7C3AED?style=for-the-badge&logo=target&logoColor=white)](#-why-betwise-ai-exists) |
+| **🚀 Status** | MVP foundation & metrics | [![MVP Status](https://img.shields.io/badge/MVP_Foundation-059669?style=for-the-badge&logo=statuspage&logoColor=white)](#-current-status-mvp-foundation) |
+| **🧩 Architecture** | Tech stack & layers | [![Tech Stack](https://img.shields.io/badge/Tech_Stack-0EA5E9?style=for-the-badge&logo=stackshare&logoColor=white)](#-tech-stack) |
+| **⚡ Setup** | Windows 11 + VS Code guide | [![Quick Start](https://img.shields.io/badge/Quick_Start-F59E0B?style=for-the-badge&logo=visualstudiocode&logoColor=white)](#-quick-start-windows-11--vs-code) |
+| **🐳 Containers** | Docker Compose setup | [![Docker](https://img.shields.io/badge/Docker_Start-2496ED?style=for-the-badge&logo=docker&logoColor=white)](#-docker-quick-start-optional) |
+| **🗂️ Repository** | Monorepo folder map | [![Structure](https://img.shields.io/badge/Project_Structure-64748B?style=for-the-badge&logo=files&logoColor=white)](#️-project-structure) |
+| **🔌 Endpoints** | REST API & OpenAPI docs | [![API Docs](https://img.shields.io/badge/API_Overview-10B981?style=for-the-badge&logo=fastapi&logoColor=white)](#-api-overview) |
+| **🤖 ML Engine** | Models & training pipeline | [![ML Engine](https://img.shields.io/badge/Machine_Learning-EC4899?style=for-the-badge&logo=scikitlearn&logoColor=white)](#-machine-learning) |
+| **⚙️ Config** | Environment variables | [![Env Vars](https://img.shields.io/badge/Environment_Vars-475569?style=for-the-badge&logo=gnubash&logoColor=white)](#️-environment-variables) |
+| **✅ Capabilities** | Working vs Planned features | [![Capabilities](https://img.shields.io/badge/What_Works-16A34A?style=for-the-badge&logo=checkmarx&logoColor=white)](#-what-works-today-vs-what-needs-more) |
+| **🗺️ Roadmap** | Upcoming milestones | [![Roadmap](https://img.shields.io/badge/Roadmap-B91C1C?style=for-the-badge&logo=roadmapdotsh&logoColor=white)](#️-roadmap) |
+| **📊 Data** | Sources & attribution | [![Attribution](https://img.shields.io/badge/Data_Sources-9333EA?style=for-the-badge&logo=databricks&logoColor=white)](#-data--attribution) |
+| **🔐 Legal** | Code & data licensing | [![License](https://img.shields.io/badge/License-Proprietary-DC2626?style=for-the-badge&logo=open-source-initiative&logoColor=white)](#-license) |
+| **💬 Help** | Support & contribution | [![Support](https://img.shields.io/badge/Support-0284C7?style=for-the-badge&logo=github&logoColor=white)](#-support) |
+
+---
+
 ## 💬 A Quick Hello
 
 Welcome to **BetWise AI** — a football intelligence platform that believes predictions should be **transparent, honest, and backed by real data**, not hype.
@@ -27,26 +49,6 @@ BetWise AI reads historical results, studies team form, looks at head-to-head re
 
 > [!IMPORTANT]
 > **BetWise AI is analytics-only.** This platform does **not** offer betting, deposits, withdrawals, wallets, or guaranteed predictions. We don't take your money, we don't hold your funds, and we never promise outcomes. Every prediction is a probability estimate — never a promise. Please use this platform responsibly.
-
----
-
-## 📑 Table of Contents
-
-- [💬 A Quick Hello](#-a-quick-hello)
-- [✨ Why BetWise AI Exists](#-why-betwise-ai-exists)
-- [🚀 Current Status (MVP Foundation)](#-current-status-mvp-foundation)
-- [🧩 Tech Stack](#-tech-stack)
-- [⚡ Quick Start (Windows 11 + VS Code)](#-quick-start-windows-11--vs-code)
-- [🐳 Docker Quick Start (Optional)](#-docker-quick-start-optional)
-- [🗂️ Project Structure](#️-project-structure)
-- [🔌 API Overview](#-api-overview)
-- [🤖 Machine Learning](#-machine-learning)
-- [⚙️ Environment Variables](#️-environment-variables)
-- [✅ What Works Today vs What Needs More](#-what-works-today-vs-what-needs-more)
-- [🗺️ Roadmap](#️-roadmap)
-- [📊 Data & Attribution](#-data--attribution)
-- [🔐 License](#-license)
-- [💬 Support](#-support)
 
 ---
 
