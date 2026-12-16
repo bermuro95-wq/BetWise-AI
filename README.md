@@ -17,7 +17,7 @@
 
 ---
 
-## 👋 A Quick Hello
+## 💬 A Quick Hello
 
 Welcome to **BetWise AI** — a football intelligence platform that believes predictions should be **transparent, honest, and backed by real data**, not hype.
 
@@ -32,7 +32,7 @@ BetWise AI reads historical results, studies team form, looks at head-to-head re
 
 ## 📑 Table of Contents
 
-- [👋 A Quick Hello](#-a-quick-hello)
+- [💬 A Quick Hello](#-a-quick-hello)
 - [✨ Why BetWise AI Exists](#-why-betwise-ai-exists)
 - [🚀 Current Status (MVP Foundation)](#-current-status-mvp-foundation)
 - [🧩 Tech Stack](#-tech-stack)
