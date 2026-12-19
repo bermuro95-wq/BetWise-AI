@@ -1,3 +1,4 @@
+
 from __future__ import annotations
 
 from datetime import date, datetime, timezone
@@ -14,10 +15,7 @@ from app.models.external_ids import (
     ExternalCompetitionID,
     ExternalMatchID,
 )
-from app.services.api_football import (
-    APIFootballClient,
-    APIFootballError,
-)
+from app.services.api_football import APIFootballClient
 
 
 API_SOURCE_NAME = "api-football"
@@ -55,10 +53,7 @@ STATUS_MAP = {
 
 
 def _parse_datetime(value: str) -> datetime:
-    """Parse an API datetime and ensure it is timezone-aware."""
-    parsed = datetime.fromisoformat(
-        value.replace("Z", "+00:00")
-    )
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
 
     if parsed.tzinfo is None:
         parsed = parsed.replace(tzinfo=timezone.utc)
@@ -67,7 +62,6 @@ def _parse_datetime(value: str) -> datetime:
 
 
 def _optional_int(value: Any) -> int | None:
-    """Convert a valid score to an integer; ignore missing or invalid values."""
     if value is None or isinstance(value, bool):
         return None
 
@@ -76,14 +70,10 @@ def _optional_int(value: Any) -> int | None:
     except (TypeError, ValueError, OverflowError):
         return None
 
-    if result < 0:
-        return None
-
-    return result
+    return result if result >= 0 else None
 
 
 def _mapped_status(provider_status: str) -> str | None:
-    """Translate API-Football status into BetWise match status."""
     return STATUS_MAP.get(provider_status.upper())
 
 
@@ -93,13 +83,7 @@ async def _ensure_competition_team(
     team_id,
     season_id,
 ) -> None:
-    """Create a competition-team-season association if missing."""
-
-    association_id = (
-        competition_id,
-        team_id,
-        season_id,
-    )
+    association_id = (competition_id, team_id, season_id)
 
     existing = await session.get(
         CompetitionTeam,
@@ -123,19 +107,6 @@ async def ingest_fixtures_for_date(
     season_year: int,
     timezone_name: str = "Africa/Addis_Ababa",
 ) -> dict[str, Any]:
-    """
-    Retrieve and ingest fixtures for one approved competition and date.
-
-    Example:
-        await ingest_fixtures_for_date(
-            session=db,
-            target_date=date(2026, 12, 16),
-            league_id=39,
-            season_year=2026,
-        )
-
-    The provider season 2026 maps to the BetWise season 2026/2027.
-    """
 
     if league_id not in ALLOWED_LEAGUES:
         raise ValueError(
@@ -145,8 +116,6 @@ async def ingest_fixtures_for_date(
 
     if season_year < 1900:
         raise ValueError("Invalid season year.")
-
-    now = datetime.now(timezone.utc)
 
     source = await session.scalar(
         select(DataSource).where(
@@ -160,9 +129,15 @@ async def ingest_fixtures_for_date(
             "Active api-football data source was not found."
         )
 
+    source_id = source.id
+
+    # Use Python timestamps for both ends of the ingestion run.
+    run_started_at = datetime.now(timezone.utc)
+
     run = IngestionRun(
-        data_source_id=source.id,
+        data_source_id=source_id,
         status="running",
+        started_at=run_started_at,
         records_fetched=0,
         records_inserted=0,
         records_updated=0,
@@ -176,8 +151,10 @@ async def ingest_fixtures_for_date(
     )
 
     session.add(run)
+    await session.flush()
+
+    run_id = run.id
     await session.commit()
-    await session.refresh(run)
 
     inserted = 0
     updated = 0
@@ -186,28 +163,20 @@ async def ingest_fixtures_for_date(
     errors: list[str] = []
 
     try:
-        # --------------------------------------------------------
-        # 1. Retrieve fixtures from API-Football.
-        # --------------------------------------------------------
-
+        # Fetch by date only. The Free plan rejects season 2026
+        # when it is explicitly supplied to the provider.
         client = APIFootballClient()
 
         fixtures = await client.get_fixtures(
             target_date=target_date,
             timezone=timezone_name,
-            league_id=league_id,
-            season=season_year,
         )
 
         fetched = len(fixtures)
 
-        # --------------------------------------------------------
-        # 2. Resolve the provider competition mapping.
-        # --------------------------------------------------------
-
         competition_mapping = await session.scalar(
             select(ExternalCompetitionID).where(
-                ExternalCompetitionID.data_source_id == source.id,
+                ExternalCompetitionID.data_source_id == source_id,
                 ExternalCompetitionID.external_id == str(league_id),
             )
         )
@@ -220,13 +189,7 @@ async def ingest_fixtures_for_date(
 
         competition_id = competition_mapping.competition_id
 
-        # --------------------------------------------------------
-        # 3. Resolve the correct football season.
-        # --------------------------------------------------------
-
-        season_name = (
-            f"{season_year}/{season_year + 1}"
-        )
+        season_name = f"{season_year}/{season_year + 1}"
 
         season = await session.scalar(
             select(Season).where(
@@ -241,9 +204,7 @@ async def ingest_fixtures_for_date(
                 f"for {ALLOWED_LEAGUES[league_id]}."
             )
 
-        # --------------------------------------------------------
-        # 4. Load existing external team mappings.
-        # --------------------------------------------------------
+        season_id = season.id
 
         team_mapping_rows = (
             await session.execute(
@@ -251,7 +212,7 @@ async def ingest_fixtures_for_date(
                     ExternalTeamID.external_id,
                     ExternalTeamID.team_id,
                 ).where(
-                    ExternalTeamID.data_source_id == source.id
+                    ExternalTeamID.data_source_id == source_id
                 )
             )
         ).all()
@@ -260,10 +221,6 @@ async def ingest_fixtures_for_date(
             external_id: team_id
             for external_id, team_id in team_mapping_rows
         }
-
-        # --------------------------------------------------------
-        # 5. Process each provider fixture.
-        # --------------------------------------------------------
 
         for item in fixtures:
             fixture = item.get("fixture") or {}
@@ -274,7 +231,7 @@ async def ingest_fixtures_for_date(
             away = teams.get("away") or {}
 
             try:
-                # Only accept the requested competition and season.
+                # Filter the date-only response locally.
                 if league.get("id") != league_id:
                     skipped += 1
                     continue
@@ -284,9 +241,7 @@ async def ingest_fixtures_for_date(
                     continue
 
                 provider_fixture_id = fixture.get("id")
-
                 kickoff_value = fixture.get("date")
-
                 home_external_id = home.get("id")
                 away_external_id = away.get("id")
 
@@ -302,21 +257,14 @@ async def ingest_fixtures_for_date(
                     )
                     continue
 
-                provider_fixture_id = str(
-                    provider_fixture_id
-                )
-
+                provider_fixture_id = str(provider_fixture_id)
                 home_external_id = str(home_external_id)
                 away_external_id = str(away_external_id)
 
                 home_team_id = team_ids.get(home_external_id)
                 away_team_id = team_ids.get(away_external_id)
 
-                # Never match teams by name as a fallback.
-                if (
-                    home_team_id is None
-                    or away_team_id is None
-                ):
+                if home_team_id is None or away_team_id is None:
                     skipped += 1
                     errors.append(
                         f"Fixture {provider_fixture_id}: "
@@ -351,19 +299,13 @@ async def ingest_fixtures_for_date(
                     continue
 
                 score = item.get("score") or {}
-
                 halftime = score.get("halftime") or {}
                 fulltime = score.get("fulltime") or {}
 
-                # ------------------------------------------------
-                # Find the match through its external provider ID.
-                # ------------------------------------------------
-
                 external_match = await session.scalar(
                     select(ExternalMatchID).where(
-                        ExternalMatchID.data_source_id == source.id,
-                        ExternalMatchID.external_id
-                        == provider_fixture_id,
+                        ExternalMatchID.data_source_id == source_id,
+                        ExternalMatchID.external_id == provider_fixture_id,
                     )
                 )
 
@@ -371,10 +313,10 @@ async def ingest_fixtures_for_date(
                     match = Match(
                         external_id=provider_fixture_id,
                         competition_id=competition_id,
-                        season_id=season.id,
+                        season_id=season_id,
                         match_date=match_date,
                         kickoff_at=kickoff_at,
-                        status=match_status or "scheduled",
+                        status=match_status,
                         home_team_id=home_team_id,
                         away_team_id=away_team_id,
                         data_source=API_SOURCE_NAME,
@@ -385,7 +327,7 @@ async def ingest_fixtures_for_date(
 
                     session.add(
                         ExternalMatchID(
-                            data_source_id=source.id,
+                            data_source_id=source_id,
                             match_id=match.id,
                             external_id=provider_fixture_id,
                         )
@@ -421,26 +363,19 @@ async def ingest_fixtures_for_date(
                         continue
 
                     match.competition_id = competition_id
-                    match.season_id = season.id
+                    match.season_id = season_id
                     match.match_date = match_date
                     match.kickoff_at = kickoff_at
                     match.home_team_id = home_team_id
                     match.away_team_id = away_team_id
                     match.external_id = provider_fixture_id
                     match.data_source = API_SOURCE_NAME
-
-                    if match_status is not None:
-                        match.status = match_status
+                    match.status = match_status
 
                     updated += 1
 
-                # ------------------------------------------------
-                # Update scores only when the provider supplies them.
-                # ------------------------------------------------
-
                 home_ht = _optional_int(halftime.get("home"))
                 away_ht = _optional_int(halftime.get("away"))
-
                 home_ft = _optional_int(fulltime.get("home"))
                 away_ft = _optional_int(fulltime.get("away"))
 
@@ -456,14 +391,7 @@ async def ingest_fixtures_for_date(
                 if away_ft is not None:
                     match.away_score_ft = away_ft
 
-                # ------------------------------------------------
-                # Optional fixture details.
-                # ------------------------------------------------
-
-                venue = (
-                    (fixture.get("venue") or {}).get("name")
-                )
-
+                venue = (fixture.get("venue") or {}).get("name")
                 referee = fixture.get("referee")
 
                 if venue:
@@ -472,46 +400,45 @@ async def ingest_fixtures_for_date(
                 if referee:
                     match.referee = referee[:100]
 
+                now = datetime.now(timezone.utc)
                 match.source_updated_at = now
                 match.updated_at = now
-
-                # ------------------------------------------------
-                # Maintain team participation for this season.
-                # ------------------------------------------------
 
                 await _ensure_competition_team(
                     session,
                     competition_id,
                     home_team_id,
-                    season.id,
+                    season_id,
                 )
 
                 await _ensure_competition_team(
                     session,
                     competition_id,
                     away_team_id,
-                    season.id,
+                    season_id,
                 )
 
             except (KeyError, TypeError, ValueError) as exc:
                 skipped += 1
-                errors.append(
-                    f"Fixture processing error: {exc}"
-                )
+                errors.append(f"Fixture processing error: {exc}")
                 continue
 
-        # --------------------------------------------------------
-        # 6. Record ingestion results.
-        # --------------------------------------------------------
+        run = await session.get(IngestionRun, run_id)
+
+        if run is None:
+            raise RuntimeError(
+                f"Ingestion run {run_id} could not be reloaded."
+            )
 
         run.records_fetched = fetched
         run.records_inserted = inserted
         run.records_updated = updated
-        run.finished_at = datetime.now(timezone.utc)
-
-        run.status = (
-            "partial" if skipped > 0 else "success"
+        run.finished_at = max(
+            datetime.now(timezone.utc),
+            run_started_at,
         )
+
+        run.status = "partial" if skipped > 0 else "success"
 
         run.metadata_json = {
             "target_date": target_date.isoformat(),
@@ -530,11 +457,12 @@ async def ingest_fixtures_for_date(
             else None
         )
 
+        final_status = run.status
         await session.commit()
 
         return {
-            "status": run.status,
-            "ingestion_run_id": str(run.id),
+            "status": final_status,
+            "ingestion_run_id": str(run_id),
             "competition": ALLOWED_LEAGUES[league_id],
             "target_date": target_date.isoformat(),
             "season": season_name,
@@ -548,15 +476,13 @@ async def ingest_fixtures_for_date(
     except Exception as exc:
         await session.rollback()
 
-        failed_run = await session.get(
-            IngestionRun,
-            run.id,
-        )
+        failed_run = await session.get(IngestionRun, run_id)
 
         if failed_run is not None:
             failed_run.status = "failed"
-            failed_run.finished_at = datetime.now(
-                timezone.utc
+            failed_run.finished_at = max(
+                datetime.now(timezone.utc),
+                run_started_at,
             )
             failed_run.records_fetched = fetched
             failed_run.records_inserted = 0
@@ -567,7 +493,7 @@ async def ingest_fixtures_for_date(
 
         return {
             "status": "failed",
-            "ingestion_run_id": str(run.id),
+            "ingestion_run_id": str(run_id),
             "competition": ALLOWED_LEAGUES[league_id],
             "target_date": target_date.isoformat(),
             "error": str(exc),

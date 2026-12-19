@@ -1,5 +1,5 @@
 
-from datetime import date
+from datetime import date, datetime, timezone
 from typing import Optional
 from uuid import UUID
 
@@ -57,7 +57,6 @@ def build_query():
 
 def build_match_data(row):
     match = row[0]
-
     result_ft = None
 
     if match.home_score_ft is not None and match.away_score_ft is not None:
@@ -100,6 +99,25 @@ def build_match_data(row):
     }
 
 
+async def paginated_match_response(query, db, page, page_size):
+    count_query = select(func.count()).select_from(
+        query.order_by(None).subquery()
+    )
+    total = await db.scalar(count_query)
+
+    result = await db.execute(
+        query.offset((page - 1) * page_size).limit(page_size)
+    )
+    rows = result.all()
+
+    return MatchListResponse(
+        total=total or 0,
+        page=page,
+        page_size=page_size,
+        items=[MatchListItem(**build_match_data(row)) for row in rows],
+    )
+
+
 @router.get("", response_model=MatchListResponse)
 async def list_matches(
     competition: Optional[str] = Query(None),
@@ -133,30 +151,48 @@ async def list_matches(
     if date_to:
         query = query.where(Match.match_date <= date_to)
 
-    count_query = select(func.count()).select_from(
-        query.order_by(None).subquery()
-    )
-    total = await db.scalar(count_query)
+    query = query.order_by(Match.match_date.desc(), Match.id)
+
+    return await paginated_match_response(query, db, page, page_size)
+
+
+@router.get("/upcoming", response_model=MatchListResponse)
+async def list_upcoming_matches(
+    page: int = Query(1, ge=1),
+    page_size: int = Query(30, ge=1, le=100),
+    db: AsyncSession = Depends(get_db),
+):
+    now = datetime.now(timezone.utc)
+    query, _, _ = build_query()
 
     query = (
         query
-        .order_by(Match.match_date.desc(), Match.id)
-        .offset((page - 1) * page_size)
-        .limit(page_size)
+        .where(
+            Match.status == "scheduled",
+            Match.kickoff_at.is_not(None),
+            Match.kickoff_at > now,
+        )
+        .order_by(Match.kickoff_at.asc(), Match.id)
     )
 
-    result = await db.execute(query)
-    rows = result.all()
+    return await paginated_match_response(query, db, page, page_size)
 
-    return MatchListResponse(
-        total=total or 0,
-        page=page,
-        page_size=page_size,
-        items=[
-            MatchListItem(**build_match_data(row))
-            for row in rows
-        ],
+
+@router.get("/live", response_model=MatchListResponse)
+async def list_live_matches(
+    page: int = Query(1, ge=1),
+    page_size: int = Query(30, ge=1, le=100),
+    db: AsyncSession = Depends(get_db),
+):
+    query, _, _ = build_query()
+
+    query = (
+        query
+        .where(Match.status == "live")
+        .order_by(Match.kickoff_at.asc().nullslast(), Match.id)
     )
+
+    return await paginated_match_response(query, db, page, page_size)
 
 
 @router.get("/{match_id}", response_model=MatchDetail)
