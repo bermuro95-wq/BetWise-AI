@@ -1,4 +1,3 @@
-
 import uuid
 
 from sqlalchemy import (
@@ -10,7 +9,6 @@ from sqlalchemy import (
     Numeric,
     SmallInteger,
     String,
-    UniqueConstraint,
     func,
 )
 from sqlalchemy.dialects.postgresql import JSONB, UUID
@@ -77,9 +75,15 @@ class Match(Base):
         nullable=False,
     )
 
+    # Current score while the match is in progress.
+    home_score_current = Column(SmallInteger)
+    away_score_current = Column(SmallInteger)
+
+    # Official final score.
     home_score_ft = Column(SmallInteger)
     away_score_ft = Column(SmallInteger)
 
+    # Half-time score.
     home_score_ht = Column(SmallInteger)
     away_score_ht = Column(SmallInteger)
 
@@ -107,6 +111,14 @@ class Match(Base):
         CheckConstraint(
             "home_team_id <> away_team_id",
             name="different_match_teams",
+        ),
+        CheckConstraint(
+            """
+            (home_score_current IS NULL AND away_score_current IS NULL)
+            OR
+            (home_score_current >= 0 AND away_score_current >= 0)
+            """,
+            name="valid_current_scores",
         ),
     )
 
@@ -154,8 +166,6 @@ class MatchStatistic(Base):
 class MatchTeamForm(Base):
     """
     Historical team-form features associated with a match.
-
-    Stores the original team-form CSV columns as JSONB.
     """
 
     __tablename__ = "match_team_form"

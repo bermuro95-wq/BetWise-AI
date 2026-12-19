@@ -1,6 +1,7 @@
 from datetime import date, datetime
 from typing import Optional
-from pydantic import BaseModel, Field, ConfigDict
+
+from pydantic import BaseModel
 
 
 class MatchBase(BaseModel):
@@ -10,10 +11,17 @@ class MatchBase(BaseModel):
     match_date: date
     home_team: str
     away_team: str
+
+    # Live/current score.
+    home_score_current: Optional[int] = None
+    away_score_current: Optional[int] = None
+
+    # Official final score.
     home_score_ft: Optional[int] = None
     away_score_ft: Optional[int] = None
     result_ft: Optional[str] = None
-    status: str = "finished"  # derived for now
+
+    status: str = "finished"
 
 
 class MatchListItem(MatchBase):
@@ -26,24 +34,31 @@ class MatchDetail(MatchListItem):
     competition_code: Optional[str] = None
     season: Optional[str] = None
     referee: Optional[str] = None
+
     home_score_ht: Optional[int] = None
     away_score_ht: Optional[int] = None
+
     home_shots_on_target: Optional[int] = None
     away_shots_on_target: Optional[int] = None
+
     home_corners: Optional[int] = None
     away_corners: Optional[int] = None
+
     home_yellow: Optional[int] = None
     away_yellow: Optional[int] = None
+
     home_red: Optional[int] = None
     away_red: Optional[int] = None
+
     odds_b365_home: Optional[float] = None
     odds_b365_draw: Optional[float] = None
     odds_b365_away: Optional[float] = None
-    # Form features if available
+
     home_points_5: Optional[float] = None
     away_points_5: Optional[float] = None
     home_points_10: Optional[float] = None
     away_points_10: Optional[float] = None
+
     h2h_meetings: Optional[int] = None
     h2h_home_wins: Optional[int] = None
     h2h_draws: Optional[int] = None

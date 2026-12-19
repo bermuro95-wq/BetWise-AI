@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 import { fetchMatch, fetchPrediction } from "@/lib/api";
+import MatchLiveScore from "@/components/MatchLiveScore";
 
 export const dynamic = "force-dynamic";
 
@@ -156,38 +157,8 @@ export default async function MatchDetailPage({
           <p className="mt-2 text-sm text-slate-400">{date}</p>
         </div>
 
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 py-4">
-          <div className="text-center">
-            <h1 className="text-lg font-bold sm:text-2xl">
-              {match.home_team}
-            </h1>
-            <p className="mt-1 text-xs text-slate-400">Home</p>
-          </div>
-
-          <div className="text-center">
-            <p className="text-3xl font-bold tabular-nums sm:text-5xl">
-              {match.home_score_ft ?? "-"} : {match.away_score_ft ?? "-"}
-            </p>
-
-            <p className="mt-2 text-xs uppercase tracking-wider text-green-400">
-              {match.status || "Finished"}
-            </p>
-          </div>
-
-          <div className="text-center">
-            <h2 className="text-lg font-bold sm:text-2xl">
-              {match.away_team}
-            </h2>
-            <p className="mt-1 text-xs text-slate-400">Away</p>
-          </div>
-        </div>
-
-        {match.home_score_ht != null &&
-          match.away_score_ht != null && (
-            <p className="text-center text-sm text-slate-400">
-              Half-time: {match.home_score_ht} - {match.away_score_ht}
-            </p>
-          )}
+        {/* Live score component refreshes match details every 30 seconds */}
+        <MatchLiveScore matchId={id} initialMatch={match} />
 
         <div className="flex flex-wrap justify-center gap-2 text-xs">
           <span className="badge">
@@ -266,7 +237,9 @@ export default async function MatchDetailPage({
                         {item.label}
                       </span>
 
-                      <span className={`font-bold tabular-nums ${item.textColor}`}>
+                      <span
+                        className={`font-bold tabular-nums ${item.textColor}`}
+                      >
                         {percentage.toFixed(2)}%
                       </span>
                     </div>

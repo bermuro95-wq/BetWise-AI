@@ -1,4 +1,3 @@
-
 from datetime import date, datetime, timezone
 from typing import Optional
 from uuid import UUID
@@ -74,26 +73,38 @@ def build_match_data(row):
         "match_date": match.match_date,
         "home_team": row.home_team_name or "Unknown",
         "away_team": row.away_team_name or "Unknown",
+
+        "home_score_current": match.home_score_current,
+        "away_score_current": match.away_score_current,
+
         "home_score_ft": match.home_score_ft,
         "away_score_ft": match.away_score_ft,
         "result_ft": result_ft,
+
         "status": match.status,
         "kickoff_time": (
             match.kickoff_at.isoformat() if match.kickoff_at else None
         ),
+
         "home_shots": row.home_shots,
         "away_shots": row.away_shots,
+
         "competition_code": row.competition_code,
         "season": row.season_name,
         "referee": match.referee,
+
         "home_score_ht": match.home_score_ht,
         "away_score_ht": match.away_score_ht,
+
         "home_shots_on_target": row.home_shots_on_target,
         "away_shots_on_target": row.away_shots_on_target,
+
         "home_corners": row.home_corners,
         "away_corners": row.away_corners,
+
         "home_yellow": row.home_yellow_cards,
         "away_yellow": row.away_yellow_cards,
+
         "home_red": row.home_red_cards,
         "away_red": row.away_red_cards,
     }
@@ -103,18 +114,23 @@ async def paginated_match_response(query, db, page, page_size):
     count_query = select(func.count()).select_from(
         query.order_by(None).subquery()
     )
+
     total = await db.scalar(count_query)
 
     result = await db.execute(
         query.offset((page - 1) * page_size).limit(page_size)
     )
+
     rows = result.all()
 
     return MatchListResponse(
         total=total or 0,
         page=page,
         page_size=page_size,
-        items=[MatchListItem(**build_match_data(row)) for row in rows],
+        items=[
+            MatchListItem(**build_match_data(row))
+            for row in rows
+        ],
     )
 
 
@@ -132,10 +148,14 @@ async def list_matches(
     query, home_team, away_team = build_query()
 
     if competition:
-        query = query.where(Competition.name.ilike(f"%{competition}%"))
+        query = query.where(
+            Competition.name.ilike(f"%{competition}%")
+        )
 
     if country:
-        query = query.where(Country.name.ilike(f"%{country}%"))
+        query = query.where(
+            Country.name.ilike(f"%{country}%")
+        )
 
     if team:
         query = query.where(
@@ -151,9 +171,17 @@ async def list_matches(
     if date_to:
         query = query.where(Match.match_date <= date_to)
 
-    query = query.order_by(Match.match_date.desc(), Match.id)
+    query = query.order_by(
+        Match.match_date.desc(),
+        Match.id,
+    )
 
-    return await paginated_match_response(query, db, page, page_size)
+    return await paginated_match_response(
+        query,
+        db,
+        page,
+        page_size,
+    )
 
 
 @router.get("/upcoming", response_model=MatchListResponse)
@@ -175,7 +203,12 @@ async def list_upcoming_matches(
         .order_by(Match.kickoff_at.asc(), Match.id)
     )
 
-    return await paginated_match_response(query, db, page, page_size)
+    return await paginated_match_response(
+        query,
+        db,
+        page,
+        page_size,
+    )
 
 
 @router.get("/live", response_model=MatchListResponse)
@@ -189,10 +222,18 @@ async def list_live_matches(
     query = (
         query
         .where(Match.status == "live")
-        .order_by(Match.kickoff_at.asc().nullslast(), Match.id)
+        .order_by(
+            Match.kickoff_at.asc().nullslast(),
+            Match.id,
+        )
     )
 
-    return await paginated_match_response(query, db, page, page_size)
+    return await paginated_match_response(
+        query,
+        db,
+        page,
+        page_size,
+    )
 
 
 @router.get("/{match_id}", response_model=MatchDetail)
@@ -203,7 +244,10 @@ async def get_match(
     try:
         parsed_id = UUID(match_id)
     except ValueError:
-        raise HTTPException(status_code=404, detail="Match not found")
+        raise HTTPException(
+            status_code=404,
+            detail="Match not found",
+        )
 
     query, _, _ = build_query()
     query = query.where(Match.id == parsed_id)
@@ -212,6 +256,9 @@ async def get_match(
     row = result.first()
 
     if row is None:
-        raise HTTPException(status_code=404, detail="Match not found")
+        raise HTTPException(
+            status_code=404,
+            detail="Match not found",
+        )
 
     return MatchDetail(**build_match_data(row))
